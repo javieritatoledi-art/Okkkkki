@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios – Nobe Viajes</title>
+<meta name="description" content="Servicios turísticos: viajes grupales, salidas pedagógicas, transporte privado, tours y traslados. Nobe Viajes.">
+<link rel="icon" href="https://cdn.phototourl.com/uploads/2026-03-18-96fcb8f1-0c3d-44d6-8ca6-f7e9e658dccd.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f0f4f8;--card:#fff;--fg:#1e293b;--muted:#64748b;--sky:#0284c7;--sky10:rgba(2,132,199,.1);--sky20:rgba(2,132,199,.2);--sky5:rgba(2,132,199,.05);--midnight:#1e293b;--border:#e2e8f0;--surface:#f0f4f8;--whatsapp:#22c55e;--radius:0.75rem;--shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+h1,h2,h3,h4{font-family:'Fraunces',serif;letter-spacing:-0.02em}
+a{text-decoration:none;color:inherit}
+.header{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.header-inner{max-width:1400px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{height:40px;width:auto}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{padding:8px 16px;border-radius:6px;font-size:14px;font-weight:500;color:var(--muted);transition:all .2s}
+.nav a:hover{color:var(--fg);background:var(--surface)}
+.nav a.active{color:var(--sky);background:var(--sky10)}
+.cta-btn{background:var(--sky);color:#fff;padding:8px 20px;border-radius:8px;font-size:14px;font-weight:600;transition:opacity .2s}
+.cta-btn:hover{opacity:.9}
+.hamburger{display:none;background:none;border:none;cursor:pointer}
+.hamburger svg{width:24px;height:24px;color:var(--fg)}
+.mobile-nav{display:none;background:var(--card);border-top:1px solid var(--border);padding:1rem 1.5rem}
+.mobile-nav.open{display:block}
+.mobile-nav a{display:block;padding:10px 16px;border-radius:6px;font-size:14px;font-weight:500;color:var(--muted);transition:all .2s}
+.mobile-nav a:hover,.mobile-nav a.active{color:var(--sky);background:var(--sky10)}
+.container{max-width:1400px;margin:0 auto;padding:2rem 1rem}
+.layout{display:flex;gap:2rem}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2rem}
+.sidebar{width:320px;flex-shrink:0;display:flex;flex-direction:column;gap:1.5rem}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+.card-body{padding:1.5rem 2rem}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sky);margin-bottom:6px}
+.sb-head{background:var(--midnight);padding:1rem 1.25rem}
+.sb-head .dot{width:10px;height:10px;border-radius:50%;background:var(--sky);display:inline-block;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.sb-head small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.7)}
+.sb-head p{color:#fff;font-size:14px;font-weight:500;margin-top:4px}
+.sb-body{padding:1.25rem}
+.pdf-placeholder{background:var(--surface);border-radius:8px;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:1rem}
+.pdf-placeholder svg{width:40px;height:40px;color:var(--muted)}
+.pdf-placeholder span{font-size:11px;color:var(--muted)}
+.sb-dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px;border-radius:8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;transition:opacity .2s}
+.sb-dl:hover{opacity:.9}
+.sb-dl.primary{background:var(--sky);color:#fff;margin-bottom:8px}
+.sb-dl.outline{border:1px solid var(--sky20);color:var(--sky)}
+.sb-section h3{font-size:14px;font-weight:600;margin-bottom:1rem}
+.sb-trip{display:flex;align-items:flex-start;gap:12px;font-size:14px;margin-bottom:12px}
+.sb-trip-icon{width:32px;height:32px;border-radius:6px;background:var(--sky10);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-trip-icon svg{width:16px;height:16px;color:var(--sky)}
+.sb-trip p{color:var(--muted);line-height:1.4}
+.footer{background:var(--midnight);padding:2.5rem 1.5rem;border-top:1px solid rgba(255,255,255,.1)}
+.footer-inner{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem}
+.footer-logo{display:flex;align-items:center;gap:12px}
+.footer-logo img{height:36px;filter:brightness(0) invert(1)}
+.footer-logo span{font-size:14px;color:rgba(255,255,255,.5)}
+.footer-links{display:flex;flex-wrap:wrap;gap:1rem}
+.footer-links a{font-size:12px;color:rgba(255,255,255,.4);transition:color .2s}
+.footer-links a:hover{color:rgba(255,255,255,.7)}
+.footer-bottom{max-width:1400px;margin:1.5rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:rgba(255,255,255,.4)}
+.wa-float{position:fixed;bottom:1.5rem;right:1.5rem;width:56px;height:56px;border-radius:50%;background:var(--whatsapp);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(34,197,94,.4);z-index:99;transition:transform .2s}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:28px;height:28px;color:#fff}
+.svc{display:flex;align-items:flex-start;gap:1.25rem;padding:1.5rem 2rem;transition:box-shadow .2s}
+.svc:hover{box-shadow:0 8px 20px -6px rgba(0,0,0,.12)}
+.svc-icon{width:48px;height:48px;border-radius:10px;background:var(--sky10);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.svc-icon svg{width:24px;height:24px;color:var(--sky)}
+.svc h3{font-size:15px;font-weight:600;margin-bottom:4px}
+.svc p{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* Estilos Instagram */
+.instagram-section {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 3rem 1rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.instagram-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.instagram-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.instagram-header .insta-icon {
+  width: 48px;
+  height: 48px;
+  color: #E4405F;
+  margin-bottom: 0.5rem;
+}
+.instagram-header h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--fg);
+}
+.instagram-header h2 span {
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.instagram-header p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.insta-embed-wrapper {
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease;
+}
+.insta-embed-wrapper:hover {
+  transform: translateY(-4px);
+}
+.instagram-footer {
+  text-align: center;
+}
+.insta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+  color: white;
+  padding: 0.75rem 1.75rem;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.insta-button svg {
+  width: 18px;
+  height: 18px;
+}
+.insta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+@media (max-width: 1024px) {
+  .sidebar{display:none}
+  .layout{flex-direction:column}
+  .nav{display:none}
+  .hamburger{display:block}
+  .instagram-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .instagram-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .instagram-header h2 {
+    font-size: 1.4rem;
+  }
+  .instagram-section {
+    padding: 2rem 1rem;
+  }
+}
+</style>
+<!-- Instagram Embed Script -->
+<script async src="//www.instagram.com/embed.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html"><img src="https://cdn.phototourl.com/uploads/2026-03-18-96fcb8f1-0c3d-44d6-8ca6-f7e9e658dccd.png" alt="Nobe Viajes" class="logo"></a>
+    <nav class="nav">
+      <a href="index.html">Inicio</a><a href="nosotros.html">Quiénes Somos</a><a href="servicios.html" class="active">Servicios</a><a href="catalogo.html">Catálogo</a><a href="info.html">Más Información</a><a href="contacto.html">Contacto</a>
+    </nav>
+    <a href="https://wa.me/56987390116" target="_blank" class="cta-btn" style="display:none" id="deskCta">Cotizar ahora</a>
+    <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">Inicio</a><a href="nosotros.html">Quiénes Somos</a><a href="servicios.html" class="active">Servicios</a><a href="catalogo.html">Catálogo</a><a href="info.html">Más Información</a><a href="contacto.html">Contacto</a>
+    <a href="https://wa.me/56987390116" target="_blank" style="margin-top:12px;background:var(--sky);color:#fff;text-align:center;border-radius:8px;font-weight:600">Cotizar ahora</a>
+  </nav>
+</header>
+<script>if(window.innerWidth>=1024)document.getElementById('deskCta').style.display='inline-flex'</script>
+
+<div class="container">
+<div class="layout">
+<div class="main">
+
+  <div class="card card-body">
+    <p class="tag">Nuestros Servicios</p>
+    <h1 style="font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;line-height:1.2">Soluciones turísticas para cada necesidad.</h1>
+    <p style="color:var(--muted);margin-top:10px">En Nobe Viajes ofrecemos distintos servicios turísticos para personas, grupos y organizaciones.</p>
+  </div>
+
+  <div class="card svc">
+    <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.4-.1.9.3 1.1L11 12l-2 3H6l-1 1 3 2 2 3 1-1v-3l3-2 3.8 7.3c.2.4.7.5 1.1.3l.5-.3c.4-.2.6-.6.5-1.1z"/></svg></div>
+    <div><h3>Viajes para grupos</h3><p>Organización de viajes grupales con planificación completa, coordinación logística y acompañamiento profesional.</p></div>
+  </div>
+  <div class="card svc">
+    <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 12 3 12 0v-5"/></svg></div>
+    <div><h3>Salidas pedagógicas</h3><p>Experiencias educativas diseñadas para colegios e instituciones, con objetivos de aprendizaje y seguridad.</p></div>
+  </div>
+  <div class="card svc">
+    <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+    <div><h3>Viajes para adultos</h3><p>Programas turísticos pensados para adultos y grupos organizados que buscan comodidad.</p></div>
+  </div>
+  <div class="card svc">
+    <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h5l2-9 6 18 2-9h5"/></svg></div>
+    <div><h3>Venta de pasajes y hospedaje</h3><p>Gestión completa de pasajes aéreos, terrestres y reservas de alojamiento nacional e internacional.</p></div>
+  </div>
+  <div class="card svc">
+    <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 00-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg></div>
+    <div><h3>Transporte privado – Santiago</h3><p>Servicio de transporte privado para diferentes tipos de viajes, eventos corporativos y sociales.</p></div>
+  </div>
+  <div class="card svc">
+    <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v3a2 2 0 01-2 2H3"/><path d="M21 8h-3a2 2 0 01-2-2V3"/><path d="M3 16h3a2 2 0 012 2v3"/><path d="M16 21v-3a2 2 0 012-2h3"/></svg></div>
+    <div><h3>Tours privados</h3><p>Panoramas de medio día o día completo desde Santiago y alrededores. Incluyen recogida y regreso al hotel o domicilio.</p></div>
+  </div>
+  <div class="card svc">
+    <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
+    <div><h3>Traslados especiales</h3><p>Traslados a aeropuerto, matrimonios, eventos empresariales y otras actividades con puntualidad garantizada.</p></div>
+  </div>
+
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="card">
+    <div class="sb-head"><div><span class="dot"></span><small>Catálogo actualizado</small></div><p>Próximas salidas y destinos</p></div>
+    <div class="sb-body">
+      <div class="pdf-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span>catalogo-viajes-2026.pdf</span></div>
+      <a href="catalogo-viajes-2026.pdf" download class="sb-dl primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar PDF</a>
+      <a href="catalogo.html" class="sb-dl outline">Ver Catálogo Online</a>
+    </div>
+  </div>
+  <div class="card" style="padding:1.25rem">
+    <div class="sb-section">
+      <h3>Próximas Salidas</h3>
+      <div class="sb-trip"><div class="sb-trip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><p>Salida grupal a Torres del Paine — 15 Abril 2026</p></div>
+      <div class="sb-trip"><div class="sb-trip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><p>Tour San Pedro de Atacama — 22 Abril 2026</p></div>
+      <div class="sb-trip"><div class="sb-trip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><p>Salida pedagógica Valparaíso — 28 Abril 2026</p></div>
+    </div>
+  </div>
+</aside>
+
+</div>
+</div>
+
+<!-- SECCIÓN INSTAGRAM - CON TUS PUBLICACIONES REALES -->
+<div class="instagram-section">
+  <div class="instagram-container">
+    <div class="instagram-header">
+      <svg class="insta-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.336 3.608 1.311.975.975 1.249 2.242 1.311 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.336 2.633-1.311 3.608-.975.975-2.242 1.249-3.608 1.311-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.336-3.608-1.311-.975-.975-1.249-2.242-1.311-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.336-2.633 1.311-3.608.975-.975 2.242-1.249 3.608-1.311 1.266-.058 1.646-.07 4.85-.07zM12 0C8.741 0 8.332.014 7.052.072 5.775.13 4.905.332 4.14.663c-.79.34-1.459.794-2.126 1.461-.667.667-1.121 1.336-1.461 2.126-.331.765-.533 1.635-.591 2.912C.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.058 1.277.26 2.147.591 2.912.34.79.794 1.459 1.461 2.126.667.667 1.336 1.121 2.126 1.461.765.331 1.635.533 2.912.591C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 1.277-.058 2.147-.26 2.912-.591.79-.34 1.459-.794 2.126-1.461.667-.667 1.121-1.336 1.461-2.126.331-.765.533-1.635.591-2.912.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.668-.072-4.948-.058-1.277-.26-2.147-.591-2.912-.34-.79-.794-1.459-1.461-2.126-.667-.667-1.336-1.121-2.126-1.461-.765-.331-1.635-.533-2.912-.591C15.668.014 15.259 0 12 0z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <h2>Síguenos en <span>@NobeViajes</span></h2>
+      <p>Conoce nuestras experiencias y destinos</p>
+    </div>
+    
+    <div class="instagram-grid">
+      <!-- Publicación 1: Viaja con confianza -->
+      <div class="insta-embed-wrapper">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DHrM7jiuwd0/" data-instgrm-version="14" style="background:#FFF; border-radius:8px; margin:0; max-width:100%; min-width:200px; padding:0; width:100%"></blockquote>
+      </div>
+      
+      <!-- Publicación 2: Vacaciones Tercera Edad SERNATUR -->
+      <div class="insta-embed-wrapper">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DV1y4o5mqTv/" data-instgrm-version="14" style="background:#FFF; border-radius:8px; margin:0; max-width:100%; min-width:200px; padding:0; width:100%"></blockquote>
+      </div>
+      
+      <!-- Publicación 3: Isla de Pascua 2026 -->
+      <div class="insta-embed-wrapper">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DSdXSc7EcbC/" data-instgrm-version="14" style="background:#FFF; border-radius:8px; margin:0; max-width:100%; min-width:200px; padding:0; width:100%"></blockquote>
+      </div>
+    </div>
+    
+    <div class="instagram-footer">
+      <a href="https://www.instagram.com/nobeviajes/" target="_blank" rel="noopener noreferrer" class="insta-button">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.336 3.608 1.311.975.975 1.249 2.242 1.311 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.336 2.633-1.311 3.608-.975.975-2.242 1.249-3.608 1.311-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.336-3.608-1.311-.975-.975-1.249-2.242-1.311-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.336-2.633 1.311-3.608.975-.975 2.242-1.249 3.608-1.311 1.266-.058 1.646-.07 4.85-.07zM12 0C8.741 0 8.332.014 7.052.072 5.775.13 4.905.332 4.14.663c-.79.34-1.459.794-2.126 1.461-.667.667-1.121 1.336-1.461 2.126-.331.765-.533 1.635-.591 2.912C.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.058 1.277.26 2.147.591 2.912.34.79.794 1.459 1.461 2.126.667.667 1.336 1.121 2.126 1.461.765.331 1.635.533 2.912.591C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 1.277-.058 2.147-.26 2.912-.591.79-.34 1.459-.794 2.126-1.461.667-.667 1.121-1.336 1.461-2.126.331-.765.533-1.635.591-2.912.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.668-.072-4.948-.058-1.277-.26-2.147-.591-2.912-.34-.79-.794-1.459-1.461-2.126-.667-.667-1.336-1.121-2.126-1.461-.765-.331-1.635-.533-2.912-.591C15.668.014 15.259 0 12 0z"/>
+        </svg>
+        Visitar nuestro Instagram
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo"><img src="https://cdn.phototourl.com/uploads/2026-03-21-f91d9ca0-280e-4570-9e8b-3d09efb7df2d.png" alt="Nobe Viajes"><span>Agencia de Viajes y Servicios Turísticos</span></div>
+    <div class="footer-links"><a href="index.html">Inicio</a><a href="nosotros.html">Quiénes Somos</a><a href="servicios.html">Servicios</a><a href="catalogo.html">Catálogo</a><a href="info.html">Más Información</a><a href="contacto.html">Contacto</a></div>
+  </div>
+  <div class="footer-bottom"><span>Registro SERNATUR N°30227 · Proveedor ChileCompra</span><span>© 2026 Nobe Viajes. Todos los derechos reservados.</span></div>
+</footer>
+
+<a href="https://wa.me/56987390116" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
